@@ -1,0 +1,25 @@
+check,passed,detail
+schema: all 31 columns present,True,"missing=[], extra=[]"
+cancelled/diverted -> ARRIVAL_DELAY is NaN,True,0 rows break the rule
+completed flights -> ARRIVAL_DELAY present,True,0 completed flights without arrival delay
+CANCELLATION_REASON only on cancelled flights,True,"cancelled without reason=0, non-cancelled with reason=0"
+delay-cause columns filled only when ARRIVAL_DELAY >= 15,True,0 rows break the rule
+no exact duplicate rows,True,0 exact duplicates
+no duplicate flight keys,False,1 rows share a flight key
+all dates valid,True,0 invalid dates
+all flights in 2015,True,years found: [2015]
+DAY_OF_WEEK matches the calendar,True,0 mismatches
+all 12 months present,True,"months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+SCHEDULED_DEPARTURE is a valid HHMM time,True,0 impossible times
+SCHEDULED_ARRIVAL is a valid HHMM time,True,0 impossible times
+DISTANCE > 0,True,min=21
+SCHEDULED_TIME > 0,True,"min=18.0, missing=6"
+CANCELLED and DIVERTED are 0/1,True,binary flags
+no flight both cancelled and diverted,True,0 rows
+origin != destination,True,0 rows
+every AIRLINE code is in airlines.csv,True,unknown: []
+origin codes are IATA (3 letters),False,"486,165 rows (8.35%) use numeric codes, months: [10]"
+mapping: each numeric id has exactly one IATA code,True,0 ambiguous ids
+ORIGIN_AIRPORT: all numeric codes mapped,True,"486,165 rows translated, 0 still numeric (ids: [])"
+DESTINATION_AIRPORT: all numeric codes mapped,True,"486,165 rows translated, 0 still numeric (ids: [])"
+every airport code is in airports.csv,True,unknown codes: [] -> 0 rows
