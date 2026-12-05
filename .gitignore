@@ -1,0 +1,6 @@
+# Large data and model files (too big for GitHub)
+flight-delay-prediction/data/flights.csv
+flight-delay-prediction/data/bts_october_2015/
+flight-delay-prediction/data/bts_october_2015.zip
+flight-delay-prediction/data/processed/
+flight-delay-prediction/artifacts/*.joblib
